@@ -9,6 +9,9 @@ devices, not a stray swatch on one row.
 
 - **Sidebar row menu → 标签** opens a picker; the chosen tag tints that session's
   sidebar title and shows its label on the row's hover card.
+- The Session header carries a **tag button** of its own: the glyph wears the
+  current tag's colour, and one tap opens the same picker — the sidebar is out of
+  reach on a phone, so the header is where a tag gets changed mid-task.
 - The same picker creates a tag on the spot: type a name, pick one of six colours
   or any custom colour, then **新建并应用** tags the session immediately.
 - **Settings → Plugins → 会话标签** renames tags, recolours them (palette or
@@ -26,9 +29,15 @@ A tag colour is either a palette name (`green`, `amber`, `red`, `blue`, `purple`
 | Seat | Purpose |
 |---|---|
 | `sidebar.workspaces.session.menu.item` | the `标签` row in a session's `...` menu |
+| `conversation.session.header.utilities` | the header's tag button |
 | `shell.overlay` | the picker dialog |
 | `sidebar.session.row.hover` | the tag chip on the hover card |
 | `settings.plugins.tab` | tag definitions |
+
+The header's own `…` menu (Copy Session as Markdown / Download session log /
+Feedback) is shipped by DSH and has no extension seat: adding an item there means
+taking the cell over and re-implementing those three actions inside the plugin.
+The plugin leaves that cell alone and puts its tag button beside it instead.
 
 The title colour is a generated stylesheet rule keyed on the row's own
 `data-row-key="session:<id>"` attribute; unmounting the plugin removes it and the
@@ -59,7 +68,7 @@ Desktop: **Plugins** → Install, then enter the package name
 `dsh-plugin-session-tags`. On the web profile:
 
 ```sh
-dsh plugin --profile web add dsh-plugin-session-tags@0.2.3
+dsh plugin --profile web add dsh-plugin-session-tags@0.3.0
 ```
 
 While developing, point it at a local directory:

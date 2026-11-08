@@ -5,6 +5,7 @@
 标签是**有名字的一套**：名字和颜色在设置里统一定义，会话标题按标签染色，悬停时显示标签名——不是随手给一条会话涂个颜色，而是一套能跨设备同步的状态标记。
 
 - 侧栏会话行的 `...` 菜单里点 **「标签」**：选中后该会话标题变色，鼠标停在会话上时悬浮卡片显示标签名。
+- 会话顶栏右侧多了一个**标签按钮**：图标带着当前标签的颜色，点一下就是同一个标签选择器。手机上侧栏够不着，顶栏这一下就能改标签。
 - 选择框里可以直接新建标签：输入文字 + 选六种预设颜色或任意自定义颜色，点「新建并应用」当场打上。
 - **设置 → 插件 → 会话标签** 里可以改文字、改颜色（预设或自定义）、删除、新增空白标签。
 - 定义与分配保存在 `<DSH_HOME>/state/session-tags.json`；宿主路由不可达时退回 `localStorage`。
@@ -18,9 +19,14 @@
 | 座位 | 用途 |
 |---|---|
 | `sidebar.workspaces.session.menu.item` | 会话行 `...` 菜单里的「标签」 |
+| `conversation.session.header.utilities` | 顶栏的标签按钮 |
 | `shell.overlay` | 选择框 |
 | `sidebar.session.row.hover` | 悬浮卡片上的标签 |
 | `settings.plugins.tab` | 标签定义 |
+
+顶栏那个「…」下拉菜单（复制会话为 Markdown / 下载 Session 日志 / 反馈）是 DSH 自带的，
+没有留扩展位：想往里加一项就得整格接管它，再把那三项功能在插件里重写一遍。
+所以顶栏用的是自己的标签按钮——不碰自带功能，也比「…」少点一次。
 
 标题颜色没有现成座位，所以是按行自己的 `data-row-key="session:<id>"` 生成一条样式规则；
 插件卸载时规则移除，标题恢复原色。
@@ -47,7 +53,7 @@ GET  /session-tags/events                                       → 同一份快
 桌面版：**插件** → 安装，填包名 `dsh-plugin-session-tags`。网页版：
 
 ```sh
-dsh plugin --profile web add dsh-plugin-session-tags@0.2.3
+dsh plugin --profile web add dsh-plugin-session-tags@0.3.0
 ```
 
 开发时指向本地目录：
