@@ -20,9 +20,41 @@ devices, not a stray swatch on one row.
   when the host route is unreachable the browser falls back to `localStorage`.
 - Every window and device follows the host's event stream, so a tag set on the
   phone shows up on the desktop without a reload.
+- Tags can also be **decided by rules**: after every turn the plugin re-decides
+  the tag from the session's own state — see *Automatic tagging* below.
 
 A tag colour is either a palette name (`green`, `amber`, `red`, `blue`, `purple`,
 `gray` — theme tokens, so light/dark follow the app) or an explicit `#rrggbb`.
+
+## Automatic tagging
+
+Rather than picking a tag every time, let the rules decide:
+
+- The tag is re-decided at every turn boundary (`turn/start` / `turn/end`), so
+  it changes once per turn and never flickers while the work is running.
+- The rules read the session's own log only — pure rules, no model call, no
+  tokens, no network:
+
+  | Situation | Tag |
+  |---|---|
+  | the goal is marked complete | 已完成 |
+  | the goal is blocked, or the turn errored / a tool call failed | 待修复 |
+  | the session is working right now | 进行中 |
+  | the turn ended with the goal unfinished (it is waiting for you) | 待处理 |
+  | the turn was interrupted or cancelled | 待处理 |
+  | the last reply mentions pending tests | 等待测试 |
+  | nothing in the log says otherwise | 进行中 |
+
+- An automatic decision **always overwrites** a manual tag: the next turn
+  boundary decides again.
+- The rules recognize the five built-in tag ids (`done`, `testing`, `progress`,
+  `blocked`, `later`). Renaming a label is fine; a tag you create yourself is
+  manual only.
+- **Settings → Plugins → 会话标签** has an *Automatic tagging* switch that
+  turns the whole thing off and leaves the plugin manual-only.
+
+A manual pick still applies at once — it is simply rewritten by the rules at
+the next turn boundary.
 
 ## Seats used
 
@@ -46,10 +78,11 @@ shipped colours return.
 ## Host route
 
 ```
-GET  /session-tags                                          → { tags, assignments }
+GET  /session-tags                                          → { tags, assignments, sources, auto }
 POST /session-tags { action: 'assign' }                     → snapshot
 POST /session-tags { action: 'createAndAssign', sessionId, tag } → snapshot
 POST /session-tags { action: 'tags', tags }                 → snapshot
+POST /session-tags { action: 'auto', enabled }              → snapshot
 GET  /session-tags/events                                   → that snapshot as a text/event-stream,
                                                               pushed again after every mutation
 ```
@@ -68,7 +101,7 @@ Desktop: **Plugins** → Install, then enter the package name
 `dsh-plugin-session-tags`. On the web profile:
 
 ```sh
-dsh plugin --profile web add dsh-plugin-session-tags@0.3.0
+dsh plugin --profile web add dsh-plugin-session-tags@0.4.0
 ```
 
 While developing, point it at a local directory:

@@ -10,9 +10,34 @@
 - **设置 → 插件 → 会话标签** 里可以改文字、改颜色（预设或自定义）、删除、新增空白标签。
 - 定义与分配保存在 `<DSH_HOME>/state/session-tags.json`；宿主路由不可达时退回 `localStorage`。
 - 所有窗口和设备都跟随宿主的事件流：手机上打的标签，桌面不用重启就能看到。
+- 标签也可以**交给规则自己判**：每轮对话结束后按会话当前的状态自动改，见下面的「自动判定」。
 
 颜色可以取预设名（`green`、`amber`、`red`、`blue`、`purple`、`gray`，都是主题 token，跟随深浅色），
 也可以是显式的 `#rrggbb`。
+
+## 自动判定
+
+不想每次都手动挑，就让规则自己判：
+
+- 每轮对话结束时（`turn/start` / `turn/end`）重判一次，一轮只改一次，不会一边干活一边乱跳。
+- 判据只看会话自己的日志，纯规则，不调模型、不花 token、不联网：
+
+  | 情况 | 标签 |
+  |---|---|
+  | 目标标记为完成 | 已完成 |
+  | 目标阻塞，或这一轮报错、工具调用失败 | 待修复 |
+  | 会话正在跑 | 进行中 |
+  | 一轮结束但目标还没完成（在等你继续） | 待处理 |
+  | 这一轮被中断或取消 | 待处理 |
+  | 最后一条回复里提到待测试 | 等待测试 |
+  | 判断不了 | 进行中 |
+
+- 自动判定的结果**总是覆盖**手动标签：下一轮结束时按规则重判。
+- 规则认得的是内置五个标签的 id（`done`、`testing`、`progress`、`blocked`、`later`）。改名字没问题；
+  自己新建的标签只能手动打。
+- **设置 → 插件 → 会话标签** 里的「自动判定」开关能整体关掉，关掉后回到纯手动。
+
+手动打的标签依然当场生效，只是下一轮结束时会被规则改写——这就是「自动总是覆盖手动」。
 
 ## 用到的座位
 
@@ -34,10 +59,11 @@
 ## 宿主路由
 
 ```
-GET  /session-tags                                              → { tags, assignments }
+GET  /session-tags                                              → { tags, assignments, sources, auto }
 POST /session-tags { action: 'assign' }                         → 快照
 POST /session-tags { action: 'createAndAssign', sessionId, tag } → 快照
 POST /session-tags { action: 'tags', tags }                     → 快照
+POST /session-tags { action: 'auto', enabled }                  → 快照
 GET  /session-tags/events                                       → 同一份快照的 text/event-stream，
                                                                  之后每次写入都再推一遍
 ```
@@ -53,7 +79,7 @@ GET  /session-tags/events                                       → 同一份快
 桌面版：**插件** → 安装，填包名 `dsh-plugin-session-tags`。网页版：
 
 ```sh
-dsh plugin --profile web add dsh-plugin-session-tags@0.3.0
+dsh plugin --profile web add dsh-plugin-session-tags@0.4.0
 ```
 
 开发时指向本地目录：
