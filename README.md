@@ -30,6 +30,26 @@ A tag colour is either a palette name (`green`, `amber`, `red`, `blue`, `purple`
 
 Rather than picking a tag every time, let the rules decide:
 
+## Deciding with a model
+
+The rules know words; the model reads sentences. By default the plugin asks
+DeepSeek Flash (`deepseek-flash`, reasoning off): after every turn it reads the
+agent's last answer, together with the facts the log already states (goal
+phase, checklist progress, whether the last tool call failed, whether a
+scheduled check was set up), and asks for one `{"state":"…","reason":"…"}`.
+
+- The model may only answer with the tag ids you have; a tag you deleted is
+  never picked.
+- When the model is unreachable (not signed in, no route, timeout) the rules
+  take over and the tag still lands.
+- Every decision keeps its reason, shown next to the tag name when the pointer
+  rests on a session.
+- **Settings → Plugins → 会话标签** can change the route, the model and the
+  reasoning effort, and can turn the model off entirely.
+
+The table below is what the **rules** use — they are also the fallback whenever
+the model cannot be reached:
+
 - The tag is re-decided at every turn boundary (`turn/start` / `turn/end`), so
   it changes once per turn and never flickers while the work is running.
 - The rules read the session's own log only — pure rules, no model call, no
@@ -87,6 +107,7 @@ POST /session-tags { action: 'assign' }                     → snapshot
 POST /session-tags { action: 'createAndAssign', sessionId, tag } → snapshot
 POST /session-tags { action: 'tags', tags }                 → snapshot
 POST /session-tags { action: 'auto', enabled }              → snapshot
+GET  /session-tags/models                              → the providers, models and reasoning efforts on offer
 GET  /session-tags/events                                   → that snapshot as a text/event-stream,
                                                               pushed again after every mutation
 ```

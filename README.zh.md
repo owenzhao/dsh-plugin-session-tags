@@ -19,6 +19,18 @@
 
 不想每次都手动挑，就让规则自己判：
 
+## 模型判定
+
+规则认词，模型读句子。默认用 DeepSeek Flash（`deepseek-flash`，思考关掉）：
+每轮对话结束后读一遍「助手最后一条回复」，连同日志里已经确定的事实（目标状态、清单进度、最后一个工具调用、有没有挂定时验收），让模型只回一句 `{"state":"…","reason":"…"}`。
+
+- 模型只从你现有的标签 id 里选，删掉的标签它也不会选。
+- 模型不可用（没登录、没有可用线路、超时）时自动退回规则判定，标签照常落地。
+- 每次判定的理由会记下来，鼠标停在会话上时显示在标签名后面。
+- **设置 → 插件 → 会话标签** 里可以改线路、模型和思考档位，也可以整个关掉模型判定。
+
+下面这张表是**规则判定**用的（也是模型不可用时的兜底）：
+
 - 每轮对话结束时（`turn/start` / `turn/end`）重判一次，一轮只改一次，不会一边干活一边乱跳。
 - 判据只看会话自己的日志，纯规则，不调模型、不花 token、不联网：
 
@@ -68,6 +80,7 @@ POST /session-tags { action: 'assign' }                         → 快照
 POST /session-tags { action: 'createAndAssign', sessionId, tag } → 快照
 POST /session-tags { action: 'tags', tags }                     → 快照
 POST /session-tags { action: 'auto', enabled }                  → 快照
+GET  /session-tags/models                                   → 可用的线路、模型和思考档位
 GET  /session-tags/events                                       → 同一份快照的 text/event-stream，
                                                                  之后每次写入都再推一遍
 ```
