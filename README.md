@@ -40,7 +40,8 @@ Rather than picking a tag every time, let the rules decide:
   | the goal is marked complete | 已完成 |
   | this turn's checklist is fully ticked off | 已完成 |
   | the last reply says the work is finished, or a check passed | 已完成 |
-  | the goal is blocked, or the turn errored / a tool call failed | 待修复 |
+  | the goal is blocked, or the turn ended on an error / its last tool call failed | 待修复 |
+  | the last reply says the agent could not get it done | 待修复 |
   | the session is working right now | 进行中 |
   | the turn ended with the goal unfinished (it is waiting for you) | 待处理 |
   | the turn was interrupted or cancelled | 待处理 |
