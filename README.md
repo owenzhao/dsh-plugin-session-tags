@@ -42,8 +42,8 @@ scheduled check was set up), and asks for one `{"state":"…","reason":"…"}`.
   never picked.
 - When the model is unreachable (not signed in, no route, timeout) the rules
   take over and the tag still lands.
-- Every decision keeps its reason, shown next to the tag name when the pointer
-  rests on a session.
+- Every decision keeps its reason in the stored state for diagnostics; the
+  hover card shows only the tag itself.
 - **Settings → Plugins → 会话标签** can change the route, the model and the
   reasoning effort, and can turn the model off entirely.
 
@@ -126,7 +126,7 @@ Desktop: **Plugins** → Install, then enter the package name
 `dsh-plugin-session-tags`. On the web profile:
 
 ```sh
-dsh plugin --profile web add dsh-plugin-session-tags@0.4.0
+dsh plugin --profile web add dsh-plugin-session-tags@0.4.1
 ```
 
 While developing, point it at a local directory:
