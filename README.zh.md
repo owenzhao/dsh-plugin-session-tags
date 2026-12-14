@@ -98,7 +98,7 @@ GET  /session-tags/events                                       → 同一份快
 桌面版：**插件** → 安装，填包名 `dsh-plugin-session-tags`。网页版：
 
 ```sh
-dsh plugin --profile web add dsh-plugin-session-tags@0.4.1
+dsh plugin --profile web add dsh-plugin-session-tags@0.4.2
 ```
 
 开发时指向本地目录：

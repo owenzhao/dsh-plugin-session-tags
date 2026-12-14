@@ -128,7 +128,7 @@ Desktop: **Plugins** → Install, then enter the package name
 `dsh-plugin-session-tags`. On the web profile:
 
 ```sh
-dsh plugin --profile web add dsh-plugin-session-tags@0.4.1
+dsh plugin --profile web add dsh-plugin-session-tags@0.4.2
 ```
 
 While developing, point it at a local directory:
