@@ -1,5 +1,7 @@
 # dsh-plugin-session-tags
 
+> [DSH Plugins](https://owenzhao.github.io/dsh-plugins/) · my DeepSeek Harness plugin collection
+
 Coloured tags for DeepSeek Harness sessions.
 
 A tag is a **named** label, not a one-off colour: names and colours are defined

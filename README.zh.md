@@ -1,5 +1,7 @@
 # dsh-plugin-session-tags
 
+> [DSH 插件总览](https://owenzhao.github.io/dsh-plugins/) · 我的 DeepSeek Harness 插件合集
+
 给 DeepSeek Harness 的会话打彩色标签。
 
 标签是**有名字的一套**：名字和颜色在设置里统一定义，会话标题按标签染色，悬停时显示标签名——不是随手给一条会话涂个颜色，而是一套能跨设备同步的状态标记。
