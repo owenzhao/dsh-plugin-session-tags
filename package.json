@@ -1,5 +1,5 @@
 {
-  "name": "dsh-plugin-session-tags",
+  "name": "@owenzhao/dsh-session-tags",
   "version": "0.4.2",
   "description": "Session tags for DeepSeek Harness: colour a sidebar session title and show its tag label on hover.",
   "type": "module",
@@ -27,13 +27,15 @@
     "plugin",
     "session",
     "tags",
-    "sidebar"
+    "sidebar",
+    "owen",
+    "owen zhao"
   ],
   "license": "MIT",
   "engines": {
     "dsh": ">=0.2.2-rc.1"
   },
-  "author": "Zhao Xin",
+  "author": "Owen Zhao（肇鑫）",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/owenzhao/dsh-plugin-session-tags.git"
@@ -49,5 +51,8 @@
     "client": {
       "platform": "web"
     }
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
