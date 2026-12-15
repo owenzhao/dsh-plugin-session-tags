@@ -1,8 +1,14 @@
 # dsh-plugin-session-tags
 
+[简体中文](./README.zh.md) | English
+
 > [DSH Plugins](https://owenzhao.github.io/dsh-plugins/) · my DeepSeek Harness plugin collection
 
 Coloured tags for DeepSeek Harness sessions.
+
+![The session tag picker in DSH, with the five tags and automatic tagging](docs/screenshot.png)
+
+*Real macOS app screenshot: the session tag picker for the current conversation.*
 
 A tag is a **named** label, not a one-off colour: names and colours are defined
 together in the settings, the session title is tinted by its tag, and the tag's
