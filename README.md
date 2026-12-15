@@ -1,4 +1,4 @@
-# @owenzhao/dsh-session-tags
+# @owenzhao_is_here/dsh-session-tags
 
 [简体中文](./README.zh.md) | English
 
@@ -131,10 +131,10 @@ a stripped stream degrades to slow polling instead of a stale page.
 ## Install
 
 Desktop: **Plugins** → Install, then enter the package name
-`@owenzhao/dsh-session-tags`. On the web profile:
+`@owenzhao_is_here/dsh-session-tags`. On the web profile:
 
 ```sh
-dsh plugin --profile web add @owenzhao/dsh-session-tags@0.4.2
+dsh plugin --profile web add @owenzhao_is_here/dsh-session-tags@0.4.2
 ```
 
 While developing, point it at a local directory:

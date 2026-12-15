@@ -1,4 +1,4 @@
-# @owenzhao/dsh-session-tags
+# @owenzhao_is_here/dsh-session-tags
 
 简体中文 | [English](./README.md)
 
@@ -101,10 +101,10 @@ GET  /session-tags/events                                       → 同一份快
 
 ## 安装
 
-桌面版：**插件** → 安装，填包名 `@owenzhao/dsh-session-tags`。网页版：
+桌面版：**插件** → 安装，填包名 `@owenzhao_is_here/dsh-session-tags`。网页版：
 
 ```sh
-dsh plugin --profile web add @owenzhao/dsh-session-tags@0.4.2
+dsh plugin --profile web add @owenzhao_is_here/dsh-session-tags@0.4.2
 ```
 
 开发时指向本地目录：

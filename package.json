@@ -1,5 +1,5 @@
 {
-  "name": "@owenzhao/dsh-session-tags",
+  "name": "@owenzhao_is_here/dsh-session-tags",
   "version": "0.4.2",
   "description": "Session tags for DeepSeek Harness: colour a sidebar session title and show its tag label on hover.",
   "type": "module",
